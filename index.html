@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8b5cf6;
+            --accent-color: #a855f7;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --bg-primary: #1f1f1f;
+            --bg-secondary: #0f0f0f;
+            --border-color: #374151;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Dashboard Stats */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card h3 {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-card .icon {
+            float: right;
+            font-size: 2rem;
+            color: var(--accent-color);
+            opacity: 0.7;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .course-card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .video-card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-card:hover .video-play-overlay {
+            opacity: 1;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .video-content {
+            padding: 1rem;
+        }
+
+        .video-title {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .video-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .video-category {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        .video-views {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Video Player Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+        }
+
+        .video-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-modal-content {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            max-width: 90%;
+            max-height: 90%;
+            width: 800px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-player {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            position: relative;
+        }
+
+        .video-player video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .video-loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            color: white;
+        }
+
+        .loading-spinner i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .video-error {
+            text-align: center;
+            color: white;
+        }
+
+        .video-error i {
+            font-size: 2rem;
+            color: #ef4444;
+            margin-bottom: 1rem;
+        }
+
+        .video-error button {
+            margin-top: 1rem;
+        }
+
+        .video-player-info {
+            padding: 1.5rem;
+        }
+
+        .video-player-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .video-player-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .video-player-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .close-video-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .close-video-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        /* Video Filter */
+        .video-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .course-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .course-category {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+
+        .course-difficulty {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .progress-container {
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), var(--accent-color));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 0;
+        }
+
+        .close-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        /* Payment Modal Styles */
+        .payment-summary {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-summary h4 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .course-payment-info {
+            margin-bottom: 1rem;
+        }
+
+        .course-payment-title {
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-payment-category,
+        .course-payment-difficulty {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .price-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .price-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--success-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-methods {
+            margin: 1.5rem 0;
+        }
+
+        .payment-methods h4 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-secondary);
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 0.75rem;
+            accent-color: var(--primary-color);
+        }
+
+        .payment-option-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .payment-option input[type="radio"]:checked + .payment-option-text {
+            color: var(--primary-color);
+        }
+
+        .payment-option:has(input[type="radio"]:checked) {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-content {
+                padding: 0 1rem;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .stat-card {
+                padding: 1rem;
+            }
+
+            .course-content {
+                padding: 1rem;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+    </style>
+    <script src="session.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>LMS Platform</span>
+            </div>
+                    <div class="user-profile" id="userProfile">
+            <span id="welcomeMessage">Welcome, Student</span>
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <button class="btn btn-logout" onclick="logout()" id="logoutBtn" style="display: none;">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+        </div>
+    </header>
+
+    <!-- Session Info and Warning -->
+    <div id="sessionInfo" style="display: none; background: #1e40af; color: white; padding: 0.5rem; text-align: center; font-size: 0.875rem;">
+        Session expires in 24 hours
+    </div>
+    
+    <div id="sessionWarning" style="display: none; background: #dc2626; color: white; padding: 0.75rem; text-align: center; font-size: 0.875rem; cursor: pointer;" onclick="extendSession(); this.style.display='none';">
+        Your session will expire soon. Click here to extend.
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Enrolled Courses</h3>
+                <div class="value" id="enrolledCount">6</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Completed Courses</h3>
+                <div class="value" id="completedCount">2</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Certificates</h3>
+                <div class="value" id="certificateCount">2</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Learning Hours</h3>
+                <div class="value" id="learningHours">48</div>
+            </div>
+        </div>
+
+        <!-- Courses in Progress -->
+        <div class="section-header">
+            <h2 class="section-title">Courses in Progress</h2>
+            <button class="btn btn-primary" onclick="openCreateCourseModal()">
+                <i class="fas fa-plus"></i>
+                Create New Course
+            </button>
+        </div>
+        <div class="course-grid" id="enrolledCourses">
+            <!-- Course cards will be dynamically generated -->
+        </div>
+
+        <!-- Recommended Courses -->
+        <div class="section-header">
+            <h2 class="section-title">Recommended Courses</h2>
+        </div>
+        <div class="course-grid" id="recommendedCourses">
+            <!-- Recommended course cards will be dynamically generated -->
+        </div>
+
+        <!-- Course Videos Section -->
+        <div class="section-header" id="courseVideosSection" style="display: none;">
+            <h2 class="section-title">Course Videos</h2>
+            <button class="btn btn-primary" onclick="openAddCourseVideoModal()">
+                <i class="fas fa-plus"></i>
+                Add Course Video
+            </button>
+        </div>
+        
+        <div class="video-grid" id="courseVideosGrid" style="display: none;">
+            <!-- Course video cards will be dynamically generated -->
+        </div>
+
+        <!-- Video Library -->
+        <div class="section-header">
+            <h2 class="section-title">Video Library</h2>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="openAddVideoModal()">
+                    <i class="fas fa-plus"></i>
+                    Add Video
+                </button>
+                <button class="btn btn-secondary" onclick="window.open('video-test.html', '_blank')">
+                    <i class="fas fa-video"></i>
+                    Test Videos
+                </button>
+            </div>
+        </div>
+        
+        <!-- Video Filter -->
+        <div class="video-filter">
+            <button class="filter-btn active" data-filter="all">All Videos</button>
+            <button class="filter-btn" data-filter="tutorial">Tutorials</button>
+            <button class="filter-btn" data-filter="lecture">Lectures</button>
+            <button class="filter-btn" data-filter="demo">Demos</button>
+            <button class="filter-btn" data-filter="interview">Interviews</button>
+        </div>
+        
+        <div class="video-grid" id="videoLibrary">
+            <!-- Video cards will be dynamically generated -->
+        </div>
+    </main>
+
+    <!-- Create Course Modal -->
+    <div class="modal" id="createCourseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Course</h3>
+                <button class="close-btn" onclick="closeCreateCourseModal()">&times;</button>
+            </div>
+            <form id="createCourseForm">
+                <div class="form-group">
+                    <label class="form-label" for="courseTitle">Course Title</label>
+                    <input type="text" id="courseTitle" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="courseDescription">Description</label>
+                    <textarea id="courseDescription" class="form-textarea" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="courseCategory">Category</label>
+                    <select id="courseCategory" class="form-select" required>
+                        <option value="">Select a category</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Design">Design</option>
+                        <option value="Business">Business</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Web Development">Web Development</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="courseDifficulty">Difficulty</label>
+                    <select id="courseDifficulty" class="form-select" required>
+                        <option value="">Select difficulty</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" onclick="closeCreateCourseModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Remove Course Modal -->
+    <div class="modal" id="removeCourseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Remove Course</h3>
+                <button class="close-btn" onclick="closeRemoveCourseModal()">&times;</button>
+            </div>
+            <p>Are you sure you want to remove "<span id="courseToRemove"></span>" from your enrolled courses?</p>
+            <div class="modal-actions">
+                <button class="btn" onclick="closeRemoveCourseModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmRemoveCourse()">Remove Course</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Complete Payment</h3>
+                <button class="close-btn" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="payment-summary">
+                <h4>Course Details</h4>
+                <div class="course-payment-info">
+                    <div class="course-payment-title" id="paymentCourseTitle"></div>
+                    <div class="course-payment-category" id="paymentCourseCategory"></div>
+                    <div class="course-payment-difficulty" id="paymentCourseDifficulty"></div>
+                </div>
+                <div class="payment-price">
+                    <span class="price-label">Course Price:</span>
+                    <span class="price-amount" id="paymentAmount">$49.99</span>
+                </div>
+            </div>
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label class="form-label" for="cardName">Cardholder Name</label>
+                    <input type="text" id="cardName" class="form-input" placeholder="Enter cardholder name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="cardNumber">Card Number</label>
+                    <div class="input-group">
+                        <i class="fas fa-credit-card input-icon"></i>
+                        <input type="text" id="cardNumber" class="form-input input-with-icon" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" class="form-input" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="cvv">CVV</label>
+                        <input type="text" id="cvv" class="form-input" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email for Receipt</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="paymentEmail" class="form-input input-with-icon" placeholder="Enter email for receipt" required>
+                    </div>
+                </div>
+                <div class="payment-methods">
+                    <h4>Payment Methods</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="card" checked>
+                            <span class="payment-option-text">
+                                <i class="fas fa-credit-card"></i>
+                                Credit/Debit Card
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="paypal">
+                            <span class="payment-option-text">
+                                <i class="fab fa-paypal"></i>
+                                PayPal
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="crypto">
+                            <span class="payment-option-text">
+                                <i class="fab fa-bitcoin"></i>
+                                Cryptocurrency
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" onclick="closePaymentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="payButton">
+                        <i class="fas fa-lock"></i>
+                        <span>Pay $49.99</span>
+                        <i class="fas fa-spinner loading" id="paymentSpinner" style="display: none;"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoPlayerModal">
+        <div class="video-modal-content">
+            <button class="close-video-btn" onclick="closeVideoPlayer()">&times;</button>
+            <div class="video-player">
+                <video id="videoPlayer" controls preload="metadata">
+                    <source src="" type="video/mp4">
+                    <source src="" type="video/webm">
+                    <source src="" type="video/ogg">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="video-player-info">
+                <h3 class="video-player-title" id="videoPlayerTitle"></h3>
+                <p class="video-player-description" id="videoPlayerDescription"></p>
+                <div class="video-player-meta">
+                    <span id="videoPlayerCategory"></span>
+                    <span id="videoPlayerViews"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Course Video Modal -->
+    <div class="modal" id="addCourseVideoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Course Video</h3>
+                <button class="close-btn" onclick="closeAddCourseVideoModal()">&times;</button>
+            </div>
+            <form id="addCourseVideoForm">
+                <div class="form-group">
+                    <label class="form-label" for="courseVideoTitle">Video Title</label>
+                    <input type="text" id="courseVideoTitle" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="courseVideoDescription">Description</label>
+                    <textarea id="courseVideoDescription" class="form-textarea" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="courseVideoUrl">Video URL</label>
+                    <input type="url" id="courseVideoUrl" class="form-input" placeholder="https://example.com/video.mp4" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="courseVideoThumbnail">Thumbnail URL (Optional)</label>
+                    <input type="url" id="courseVideoThumbnail" class="form-input" placeholder="https://example.com/thumbnail.jpg">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="courseVideoCategory">Category</label>
+                    <select id="courseVideoCategory" class="form-select" required>
+                        <option value="">Select a category</option>
+                        <option value="tutorial">Tutorial</option>
+                        <option value="lecture">Lecture</option>
+                        <option value="demo">Demo</option>
+                        <option value="assignment">Assignment</option>
+                        <option value="quiz">Quiz</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="courseVideoDuration">Duration (minutes)</label>
+                    <input type="number" id="courseVideoDuration" class="form-input" min="1" max="300" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" onclick="closeAddCourseVideoModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Course Video</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Video Modal -->
+    <div class="modal" id="addVideoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Video</h3>
+                <button class="close-btn" onclick="closeAddVideoModal()">&times;</button>
+            </div>
+            <form id="addVideoForm">
+                <div class="form-group">
+                    <label class="form-label" for="videoTitle">Video Title</label>
+                    <input type="text" id="videoTitle" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="videoDescription">Description</label>
+                    <textarea id="videoDescription" class="form-textarea" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="videoUrl">Video URL</label>
+                    <input type="url" id="videoUrl" class="form-input" placeholder="https://example.com/video.mp4" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="videoThumbnail">Thumbnail URL (Optional)</label>
+                    <input type="url" id="videoThumbnail" class="form-input" placeholder="https://example.com/thumbnail.jpg">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="videoCategory">Category</label>
+                    <select id="videoCategory" class="form-select" required>
+                        <option value="">Select a category</option>
+                        <option value="tutorial">Tutorial</option>
+                        <option value="lecture">Lecture</option>
+                        <option value="demo">Demo</option>
+                        <option value="interview">Interview</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="videoDuration">Duration (minutes)</label>
+                    <input type="number" id="videoDuration" class="form-input" min="1" max="300" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" onclick="closeAddVideoModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Video</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p>&copy; 2024 LMS Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for enrolled courses
+        let enrolledCourses = [
+            {
+                id: 1,
+                title: "JavaScript Fundamentals",
+                description: "Learn the basics of JavaScript programming language including variables, functions, and DOM manipulation.",
+                category: "Programming",
+                difficulty: "Beginner",
+                progress: 75,
+                icon: "fab fa-js-square"
+            },
+            {
+                id: 2,
+                title: "React Development",
+                description: "Master React.js framework for building modern web applications with components and hooks.",
+                category: "Web Development",
+                difficulty: "Intermediate",
+                progress: 45,
+                icon: "fab fa-react"
+            },
+            {
+                id: 3,
+                title: "UI/UX Design Principles",
+                description: "Learn essential design principles for creating user-friendly and visually appealing interfaces.",
+                category: "Design",
+                difficulty: "Beginner",
+                progress: 90,
+                icon: "fas fa-palette"
+            },
+            {
+                id: 4,
+                title: "Data Science Fundamentals",
+                description: "Introduction to data science concepts, statistics, and basic machine learning algorithms.",
+                category: "Data Science",
+                difficulty: "Intermediate",
+                progress: 30,
+                icon: "fas fa-chart-bar"
+            },
+            {
+                id: 5,
+                title: "Digital Marketing Strategy",
+                description: "Comprehensive guide to digital marketing including SEO, social media, and content marketing.",
+                category: "Marketing",
+                difficulty: "Beginner",
+                progress: 60,
+                icon: "fas fa-bullhorn"
+            },
+            {
+                id: 6,
+                title: "Business Analytics",
+                description: "Learn to analyze business data and make data-driven decisions for organizational growth.",
+                category: "Business",
+                difficulty: "Advanced",
+                progress: 20,
+                icon: "fas fa-chart-line"
+            }
+        ];
+
+        // Sample data for recommended courses
+        let recommendedCourses = [
+            {
+                id: 7,
+                title: "Python for Beginners",
+                description: "Start your programming journey with Python, a versatile and beginner-friendly language.",
+                category: "Programming",
+                difficulty: "Beginner",
+                icon: "fab fa-python"
+            },
+            {
+                id: 8,
+                title: "Advanced CSS Techniques",
+                description: "Master advanced CSS including Grid, Flexbox, animations, and responsive design patterns.",
+                category: "Web Development",
+                difficulty: "Intermediate",
+                icon: "fab fa-css3-alt"
+            },
+            {
+                id: 9,
+                title: "Machine Learning Basics",
+                description: "Introduction to machine learning algorithms and their practical applications.",
+                category: "Data Science",
+                difficulty: "Advanced",
+                icon: "fas fa-brain"
+            },
+            {
+                id: 10,
+                title: "Product Management",
+                description: "Learn the fundamentals of product management and agile development methodologies.",
+                category: "Business",
+                difficulty: "Intermediate",
+                icon: "fas fa-tasks"
+            }
+        ];
+
+        let courseToRemoveId = null;
+        let courseToEnroll = null;
+        let paymentProcessing = false;
+
+        // Sample data for videos with working URLs
+        let videoLibrary = [
+            {
+                id: 1,
+                title: "JavaScript Fundamentals Tutorial",
+                description: "Learn the basics of JavaScript programming with practical examples and hands-on exercises.",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+                thumbnail: "https://picsum.photos/300/200?random=1",
+                category: "tutorial",
+                duration: 15,
+                views: 1247,
+                icon: "fas fa-play"
+            },
+            {
+                id: 2,
+                title: "React Hooks Deep Dive",
+                description: "Master React hooks including useState, useEffect, and custom hooks with real-world examples.",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+                thumbnail: "https://picsum.photos/300/200?random=2",
+                category: "tutorial",
+                duration: 25,
+                views: 892,
+                icon: "fas fa-play"
+            },
+            {
+                id: 3,
+                title: "CSS Grid Layout Masterclass",
+                description: "Complete guide to CSS Grid layout system with advanced techniques and responsive design.",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                thumbnail: "https://picsum.photos/300/200?random=3",
+                category: "lecture",
+                duration: 35,
+                views: 1563,
+                icon: "fas fa-play"
+            },
+            {
+                id: 4,
+                title: "Web Development Best Practices",
+                description: "Learn industry best practices for web development including performance optimization and security.",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+                thumbnail: "https://picsum.photos/300/200?random=4",
+                category: "demo",
+                duration: 20,
+                views: 734,
+                icon: "fas fa-play"
+            },
+            {
+                id: 5,
+                title: "Interview with Senior Developer",
+                description: "Insights from a senior developer about career growth, technical skills, and industry trends.",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+                thumbnail: "https://picsum.photos/300/200?random=5",
+                category: "interview",
+                duration: 45,
+                views: 2103,
+                icon: "fas fa-play"
+            },
+            {
+                id: 6,
+                title: "Python Data Analysis Tutorial",
+                description: "Learn data analysis with Python using pandas, numpy, and matplotlib libraries.",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+                thumbnail: "https://picsum.photos/300/200?random=6",
+                category: "tutorial",
+                duration: 30,
+                views: 987,
+                icon: "fas fa-play"
+            }
+        ];
+
+        let currentVideoFilter = 'all';
+        let currentPlayingVideo = null;
+        let currentCourseId = null;
+        let courseVideos = {};
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEnrolledCourses();
+            renderRecommendedCourses();
+            renderVideoLibrary();
+            updateDashboardStats();
+            setupVideoFilters();
+            checkVideoSupport();
+        });
+
+        // Check browser video support
+        function checkVideoSupport() {
+            const video = document.createElement('video');
+            const canPlayMP4 = video.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+            const canPlayWebM = video.canPlayType('video/webm; codecs="vp8, vorbis"');
+            const canPlayOgg = video.canPlayType('video/ogg; codecs="theora, vorbis"');
+            
+            console.log('Video format support:');
+            console.log('MP4:', canPlayMP4);
+            console.log('WebM:', canPlayWebM);
+            console.log('OGG:', canPlayOgg);
+            
+            // Store supported formats for later use
+            window.supportedVideoFormats = {
+                mp4: canPlayMP4 !== '',
+                webm: canPlayWebM !== '',
+                ogg: canPlayOgg !== ''
+            };
+        }
+
+        // Render enrolled courses
+        function renderEnrolledCourses() {
+            const container = document.getElementById('enrolledCourses');
+            container.innerHTML = '';
+
+            enrolledCourses.forEach(course => {
+                const courseCard = createCourseCard(course, true);
+                container.appendChild(courseCard);
+            });
+        }
+
+        // Render recommended courses
+        function renderRecommendedCourses() {
+            const container = document.getElementById('recommendedCourses');
+            container.innerHTML = '';
+
+            recommendedCourses.forEach(course => {
+                const courseCard = createCourseCard(course, false);
+                container.appendChild(courseCard);
+            });
+        }
+
+        // Render video library
+        function renderVideoLibrary() {
+            const container = document.getElementById('videoLibrary');
+            container.innerHTML = '';
+
+            const filteredVideos = currentVideoFilter === 'all' 
+                ? videoLibrary 
+                : videoLibrary.filter(video => video.category === currentVideoFilter);
+
+            filteredVideos.forEach(video => {
+                const videoCard = createVideoCard(video);
+                container.appendChild(videoCard);
+            });
+        }
+
+        // Create video card element
+        function createVideoCard(video) {
+            const card = document.createElement('div');
+            card.className = 'video-card';
+            card.onclick = () => playVideo(video);
+            
+            const duration = formatDuration(video.duration);
+            const views = formatViews(video.views);
+            
+            card.innerHTML = `
+                <div class="video-thumbnail">
+                    <img src="${video.thumbnail}" alt="${video.title}" onerror="this.style.display='none'">
+                    <div class="video-play-overlay">
+                        <i class="${video.icon}"></i>
+                    </div>
+                    <div class="video-duration">${duration}</div>
+                </div>
+                <div class="video-content">
+                    <h3 class="video-title">${video.title}</h3>
+                    <p class="video-description">${video.description}</p>
+                    <div class="video-meta">
+                        <span class="video-category">${video.category}</span>
+                        <span class="video-views">${views} views</span>
+                    </div>
+                    <div class="video-actions">
+                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); playVideo(${JSON.stringify(video).replace(/"/g, '&quot;')})">
+                            <i class="fas fa-play"></i>
+                            Play
+                        </button>
+                        <button class="btn btn-sm" onclick="event.stopPropagation(); addToFavorites(${video.id})">
+                            <i class="fas fa-heart"></i>
+                            Favorite
+                        </button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Format duration in MM:SS format
+        function formatDuration(minutes) {
+            const mins = Math.floor(minutes);
+            const secs = Math.floor((minutes - mins) * 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Format views with K/M suffix
+        function formatViews(views) {
+            if (views >= 1000000) {
+                return (views / 1000000).toFixed(1) + 'M';
+            } else if (views >= 1000) {
+                return (views / 1000).toFixed(1) + 'K';
+            }
+            return views.toString();
+        }
+
+        // Create course card element
+        function createCourseCard(course, isEnrolled) {
+            const card = document.createElement('div');
+            card.className = 'course-card';
+            card.innerHTML = `
+                <div class="course-image">
+                    <i class="${course.icon}"></i>
+                </div>
+                <div class="course-content">
+                    <h3 class="course-title">${course.title}</h3>
+                    <p class="course-description">${course.description}</p>
+                    <div class="course-meta">
+                        <span class="course-category">${course.category}</span>
+                        <span class="course-difficulty">${course.difficulty}</span>
+                    </div>
+                    ${isEnrolled ? `
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${course.progress}%"></div>
+                            </div>
+                            <div class="progress-text">${course.progress}% Complete</div>
+                        </div>
+                    ` : ''}
+                    <div class="course-actions">
+                        ${isEnrolled ? `
+                            <button class="btn btn-danger btn-sm" onclick="removeCourse(${course.id})">
+                                <i class="fas fa-trash"></i>
+                                Remove
+                            </button>
+                            <button class="btn btn-primary btn-sm" onclick="showCourseVideos(${course.id})">
+                                <i class="fas fa-video"></i>
+                                Video
+                            </button>
+                        ` : `
+                            <button class="btn btn-primary btn-sm" onclick="enrollCourse(${course.id})">
+                                <i class="fas fa-plus"></i>
+                                Enroll
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            const completedCourses = enrolledCourses.filter(course => course.progress === 100).length;
+            const totalHours = enrolledCourses.reduce((total, course) => total + (course.progress * 0.8), 0);
+
+            document.getElementById('enrolledCount').textContent = enrolledCourses.length;
+            document.getElementById('completedCount').textContent = completedCourses;
+            document.getElementById('certificateCount').textContent = completedCourses;
+            document.getElementById('learningHours').textContent = Math.round(totalHours);
+        }
+
+        // Modal functions
+        function openCreateCourseModal() {
+            document.getElementById('createCourseModal').classList.add('show');
+        }
+
+        function closeCreateCourseModal() {
+            document.getElementById('createCourseModal').classList.remove('show');
+            document.getElementById('createCourseForm').reset();
+        }
+
+        function openRemoveCourseModal(courseId) {
+            const course = enrolledCourses.find(c => c.id === courseId);
+            if (course) {
+                document.getElementById('courseToRemove').textContent = course.title;
+                courseToRemoveId = courseId;
+                document.getElementById('removeCourseModal').classList.add('show');
+            }
+        }
+
+        function closeRemoveCourseModal() {
+            document.getElementById('removeCourseModal').classList.remove('show');
+            courseToRemoveId = null;
+        }
+
+        // Payment Modal Functions
+        function openPaymentModal(course) {
+            document.getElementById('paymentCourseTitle').textContent = course.title;
+            document.getElementById('paymentCourseCategory').textContent = `Category: ${course.category}`;
+            document.getElementById('paymentCourseDifficulty').textContent = `Difficulty: ${course.difficulty}`;
+            
+            // Set default email from current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (currentUser.email) {
+                document.getElementById('paymentEmail').value = currentUser.email;
+            }
+            
+            document.getElementById('paymentModal').classList.add('show');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('show');
+            courseToEnroll = null;
+            document.getElementById('paymentForm').reset();
+        }
+
+        // Video Player Functions
+        function playVideo(video) {
+            currentPlayingVideo = video;
+            
+            // Show video player modal first
+            const modal = document.getElementById('videoPlayerModal');
+            modal.classList.add('show');
+            
+            // Show loading state
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoContainer = document.querySelector('.video-player');
+            
+            // Add loading overlay
+            let loadingOverlay = videoContainer.querySelector('.video-loading-overlay');
+            if (!loadingOverlay) {
+                loadingOverlay = document.createElement('div');
+                loadingOverlay.className = 'video-loading-overlay';
+                loadingOverlay.innerHTML = `
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading video...</p>
+                    </div>
+                `;
+                videoContainer.appendChild(loadingOverlay);
+            }
+            loadingOverlay.style.display = 'flex';
+            
+            // Update video player modal content
+            document.getElementById('videoPlayerTitle').textContent = video.title;
+            document.getElementById('videoPlayerDescription').textContent = video.description;
+            document.getElementById('videoPlayerCategory').textContent = video.category;
+            document.getElementById('videoPlayerViews').textContent = `${formatViews(video.views)} views`;
+            
+            // Set video source and handle events
+            videoPlayer.src = video.url;
+            
+            // Video loading events
+            videoPlayer.onloadstart = function() {
+                console.log('Video loading started');
+            };
+            
+            videoPlayer.oncanplay = function() {
+                console.log('Video can start playing');
+                loadingOverlay.style.display = 'none';
+            };
+            
+            videoPlayer.onerror = async function(e) {
+                console.error('Video loading error:', e);
+                
+                // Try alternative video URL
+                const alternativeUrl = getAlternativeVideoUrl(video.id);
+                if (alternativeUrl !== video.url) {
+                    loadingOverlay.innerHTML = `
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Trying alternative source...</p>
+                        </div>
+                    `;
+                    
+                    videoPlayer.src = alternativeUrl;
+                    return;
+                }
+                
+                // If alternative also fails, show error
+                loadingOverlay.innerHTML = `
+                    <div class="video-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Error loading video</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">The video may be temporarily unavailable or your browser may not support this format.</p>
+                        <div style="margin-top: 1rem; font-size: 0.8rem; text-align: left; background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 4px;">
+                            <strong>Troubleshooting:</strong>
+                            <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                                <li>Check your internet connection</li>
+                                <li>Try refreshing the page</li>
+                                <li>Update your browser to the latest version</li>
+                                <li>Disable browser extensions that might block video</li>
+                            </ul>
+                        </div>
+                        <button onclick="retryVideoLoad()" class="btn btn-primary">Retry</button>
+                        <button onclick="closeVideoPlayer()" class="btn btn-secondary" style="margin-left: 0.5rem;">Close</button>
+                    </div>
+                `;
+            };
+            
+            videoPlayer.onloadeddata = function() {
+                console.log('Video data loaded');
+                loadingOverlay.style.display = 'none';
+            };
+            
+            // Increment view count
+            video.views++;
+            renderVideoLibrary();
+        }
+
+        function retryVideoLoad() {
+            if (currentPlayingVideo) {
+                const videoPlayer = document.getElementById('videoPlayer');
+                videoPlayer.load(); // Reload the video
+            }
+        }
+
+        // Function to get alternative video URLs for testing
+        function getAlternativeVideoUrl(videoId) {
+            const alternativeVideos = {
+                1: "https://www.w3schools.com/html/mov_bbb.mp4",
+                2: "https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4",
+                3: "https://file-examples.com/storage/fe8c7eef0c6364f6c9504cc/2017/10/file_example_MP4_480_1_5MG.mp4",
+                4: "https://www.sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4",
+                5: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+                6: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+            };
+            return alternativeVideos[videoId] || alternativeVideos[1];
+        }
+
+        // Function to test video URL accessibility
+        function testVideoUrl(url) {
+            return new Promise((resolve) => {
+                const video = document.createElement('video');
+                video.onloadedmetadata = () => resolve(true);
+                video.onerror = () => resolve(false);
+                video.src = url;
+                video.load();
+                
+                // Timeout after 5 seconds
+                setTimeout(() => resolve(false), 5000);
+            });
+        }
+
+        function closeVideoPlayer() {
+            const videoPlayer = document.getElementById('videoPlayer');
+            videoPlayer.pause();
+            videoPlayer.currentTime = 0;
+            document.getElementById('videoPlayerModal').classList.remove('show');
+            currentPlayingVideo = null;
+        }
+
+        // Course Videos Functions
+        function showCourseVideos(courseId) {
+            currentCourseId = courseId;
+            const course = enrolledCourses.find(c => c.id === courseId);
+            
+            if (!course) return;
+            
+            // Show course videos section
+            document.getElementById('courseVideosSection').style.display = 'flex';
+            document.getElementById('courseVideosGrid').style.display = 'grid';
+            
+            // Update section title to show course name
+            document.querySelector('#courseVideosSection .section-title').textContent = `${course.title} - Videos`;
+            
+            // Render course videos
+            renderCourseVideos(courseId);
+            
+            // Scroll to course videos section
+            document.getElementById('courseVideosSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderCourseVideos(courseId) {
+            const container = document.getElementById('courseVideosGrid');
+            container.innerHTML = '';
+
+            // Get videos for this course
+            const videos = courseVideos[courseId] || [];
+            
+            if (videos.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-secondary);">
+                        <i class="fas fa-video" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>No videos available for this course yet.</p>
+                        <p>Click "Add Course Video" to add the first video.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            videos.forEach(video => {
+                const videoCard = createVideoCard(video);
+                container.appendChild(videoCard);
+            });
+        }
+
+        // Course Video Modal Functions
+        function openAddCourseVideoModal() {
+            if (!currentCourseId) {
+                alert('Please select a course first.');
+                return;
+            }
+            document.getElementById('addCourseVideoModal').classList.add('show');
+        }
+
+        function closeAddCourseVideoModal() {
+            document.getElementById('addCourseVideoModal').classList.remove('show');
+            document.getElementById('addCourseVideoForm').reset();
+        }
+
+        // Video Modal Functions
+        function openAddVideoModal() {
+            document.getElementById('addVideoModal').classList.add('show');
+        }
+
+        function closeAddVideoModal() {
+            document.getElementById('addVideoModal').classList.remove('show');
+            document.getElementById('addVideoForm').reset();
+        }
+
+        // Video Filter Functions
+        function setupVideoFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update filter and re-render
+                    currentVideoFilter = this.getAttribute('data-filter');
+                    renderVideoLibrary();
+                });
+            });
+        }
+
+        // Video Management Functions
+        function addToFavorites(videoId) {
+            const video = videoLibrary.find(v => v.id === videoId);
+            if (video) {
+                // Add to favorites (you can implement localStorage for persistence)
+                alert(`Added "${video.title}" to favorites!`);
+            }
+        }
+
+        // Card number formatting
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\D/g, '');
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            input.value = value;
+        }
+
+        // Expiry date formatting
+        function formatExpiryDate(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            input.value = value;
+        }
+
+        // CVV formatting
+        function formatCVV(input) {
+            input.value = input.value.replace(/\D/g, '');
+        }
+
+        // Course management functions
+        function removeCourse(courseId) {
+            openRemoveCourseModal(courseId);
+        }
+
+        function confirmRemoveCourse() {
+            if (courseToRemoveId) {
+                enrolledCourses = enrolledCourses.filter(course => course.id !== courseToRemoveId);
+                renderEnrolledCourses();
+                updateDashboardStats();
+                closeRemoveCourseModal();
+            }
+        }
+
+        function enrollCourse(courseId) {
+            const course = recommendedCourses.find(c => c.id === courseId);
+            if (course) {
+                courseToEnroll = course;
+                openPaymentModal(course);
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('createCourseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newCourse = {
+                id: Date.now(),
+                title: document.getElementById('courseTitle').value,
+                description: document.getElementById('courseDescription').value,
+                category: document.getElementById('courseCategory').value,
+                difficulty: document.getElementById('courseDifficulty').value,
+                progress: 0,
+                icon: getIconForCategory(document.getElementById('courseCategory').value)
+            };
+
+            enrolledCourses.push(newCourse);
+            renderEnrolledCourses();
+            updateDashboardStats();
+            closeCreateCourseModal();
+        });
+
+        // Handle payment form submission
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (paymentProcessing) return;
+            
+            const formData = new FormData(this);
+            const paymentMethod = formData.get('paymentMethod');
+            const cardName = document.getElementById('cardName').value.trim();
+            const cardNumber = document.getElementById('cardNumber').value.trim();
+            const expiryDate = document.getElementById('expiryDate').value.trim();
+            const cvv = document.getElementById('cvv').value.trim();
+            const email = document.getElementById('paymentEmail').value.trim();
+
+            // Basic validation
+            if (!cardName || !cardNumber || !expiryDate || !cvv || !email) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            if (cardNumber.replace(/\s/g, '').length < 16) {
+                alert('Please enter a valid card number.');
+                return;
+            }
+
+            if (cvv.length < 3) {
+                alert('Please enter a valid CVV.');
+                return;
+            }
+
+            // Simulate payment processing
+            paymentProcessing = true;
+            const payButton = document.getElementById('payButton');
+            const paymentSpinner = document.getElementById('paymentSpinner');
+            const payButtonText = payButton.querySelector('span');
+            
+            payButton.disabled = true;
+            paymentSpinner.style.display = 'inline-block';
+            payButtonText.textContent = 'Processing...';
+
+            // Simulate payment processing delay
+            setTimeout(() => {
+                // Simulate successful payment
+                paymentProcessing = false;
+                payButton.disabled = false;
+                paymentSpinner.style.display = 'none';
+                payButtonText.textContent = 'Pay $49.99';
+
+                // Enroll in the course
+                if (courseToEnroll) {
+                    const enrolledCourse = {
+                        ...courseToEnroll,
+                        progress: 0
+                    };
+                    enrolledCourses.push(enrolledCourse);
+                    recommendedCourses = recommendedCourses.filter(c => c.id !== courseToEnroll.id);
+                    
+                    renderEnrolledCourses();
+                    renderRecommendedCourses();
+                    updateDashboardStats();
+                    
+                    // Show success message
+                    showPaymentSuccess();
+                }
+                
+                closePaymentModal();
+            }, 2000);
+        });
+
+        // Handle add course video form submission
+        document.getElementById('addCourseVideoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!currentCourseId) {
+                alert('Please select a course first.');
+                return;
+            }
+            
+            const newVideo = {
+                id: Date.now(),
+                title: document.getElementById('courseVideoTitle').value,
+                description: document.getElementById('courseVideoDescription').value,
+                url: document.getElementById('courseVideoUrl').value,
+                thumbnail: document.getElementById('courseVideoThumbnail').value || 'https://picsum.photos/300/200?random=' + Math.floor(Math.random() * 1000),
+                category: document.getElementById('courseVideoCategory').value,
+                duration: parseInt(document.getElementById('courseVideoDuration').value),
+                views: 0,
+                icon: 'fas fa-play',
+                courseId: currentCourseId
+            };
+
+            // Initialize course videos array if it doesn't exist
+            if (!courseVideos[currentCourseId]) {
+                courseVideos[currentCourseId] = [];
+            }
+
+            courseVideos[currentCourseId].push(newVideo);
+            renderCourseVideos(currentCourseId);
+            closeAddCourseVideoModal();
+            
+            // Show success message
+            const successMessage = document.createElement('div');
+            successMessage.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--success-color);
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 8px;
+                    box-shadow: var(--shadow-lg);
+                    z-index: 10000;
+                    animation: slideInRight 0.5s ease;
+                ">
+                    <i class="fas fa-check-circle"></i>
+                    Course video added successfully!
+                </div>
+            `;
+            document.body.appendChild(successMessage);
+            
+            setTimeout(() => {
+                successMessage.remove();
+            }, 3000);
+        });
+
+        // Handle add video form submission
+        document.getElementById('addVideoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newVideo = {
+                id: Date.now(),
+                title: document.getElementById('videoTitle').value,
+                description: document.getElementById('videoDescription').value,
+                url: document.getElementById('videoUrl').value,
+                thumbnail: document.getElementById('videoThumbnail').value || 'https://picsum.photos/300/200?random=' + Math.floor(Math.random() * 1000),
+                category: document.getElementById('videoCategory').value,
+                duration: parseInt(document.getElementById('videoDuration').value),
+                views: 0,
+                icon: 'fas fa-play'
+            };
+
+            videoLibrary.push(newVideo);
+            renderVideoLibrary();
+            closeAddVideoModal();
+            
+            // Show success message
+            const successMessage = document.createElement('div');
+            successMessage.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--success-color);
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 8px;
+                    box-shadow: var(--shadow-lg);
+                    z-index: 10000;
+                    animation: slideInRight 0.5s ease;
+                ">
+                    <i class="fas fa-check-circle"></i>
+                    Video added successfully!
+                </div>
+            `;
+            document.body.appendChild(successMessage);
+            
+            setTimeout(() => {
+                successMessage.remove();
+            }, 3000);
+        });
+
+        function showPaymentSuccess() {
+            const successMessage = document.createElement('div');
+            successMessage.className = 'success-notification';
+            successMessage.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--success-color);
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 8px;
+                    box-shadow: var(--shadow-lg);
+                    z-index: 10000;
+                    animation: slideInRight 0.5s ease;
+                ">
+                    <i class="fas fa-check-circle"></i>
+                    Payment successful! You are now enrolled in the course.
+                </div>
+            `;
+            document.body.appendChild(successMessage);
+            
+            setTimeout(() => {
+                successMessage.remove();
+            }, 5000);
+        }
+
+        // Get icon for category
+        function getIconForCategory(category) {
+            const icons = {
+                'Programming': 'fas fa-code',
+                'Design': 'fas fa-palette',
+                'Business': 'fas fa-briefcase',
+                'Marketing': 'fas fa-bullhorn',
+                'Data Science': 'fas fa-chart-bar',
+                'Web Development': 'fas fa-globe'
+            };
+            return icons[category] || 'fas fa-book';
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const createModal = document.getElementById('createCourseModal');
+            const removeModal = document.getElementById('removeCourseModal');
+            const paymentModal = document.getElementById('paymentModal');
+            const addVideoModal = document.getElementById('addVideoModal');
+            const addCourseVideoModal = document.getElementById('addCourseVideoModal');
+            const videoPlayerModal = document.getElementById('videoPlayerModal');
+            
+            if (e.target === createModal) {
+                closeCreateCourseModal();
+            }
+            if (e.target === removeModal) {
+                closeRemoveCourseModal();
+            }
+            if (e.target === paymentModal) {
+                closePaymentModal();
+            }
+            if (e.target === addVideoModal) {
+                closeAddVideoModal();
+            }
+            if (e.target === addCourseVideoModal) {
+                closeAddCourseVideoModal();
+            }
+            if (e.target === videoPlayerModal) {
+                closeVideoPlayer();
+            }
+        });
+
+        // Payment form input formatting
+        document.addEventListener('DOMContentLoaded', function() {
+            const cardNumberInput = document.getElementById('cardNumber');
+            const expiryDateInput = document.getElementById('expiryDate');
+            const cvvInput = document.getElementById('cvv');
+
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', function() {
+                    formatCardNumber(this);
+                });
+            }
+
+            if (expiryDateInput) {
+                expiryDateInput.addEventListener('input', function() {
+                    formatExpiryDate(this);
+                });
+            }
+
+            if (cvvInput) {
+                cvvInput.addEventListener('input', function() {
+                    formatCVV(this);
+                });
+            }
+        });
+
+        // Session management functions
+        function checkSessionValidity() {
+            return sessionManager.isSessionValid();
+        }
+
+        function extendSession() {
+            const extended = sessionManager.extendSession();
+            if (extended) {
+                // Update session info display
+                updateSessionInfo();
+            }
+            return extended;
+        }
+
+        // Login/Logout functionality
+        function checkLoginStatus() {
+            if (sessionManager.isLoggedIn()) {
+                const user = sessionManager.getCurrentUser();
+                const sessionInfo = sessionManager.getSessionInfo();
+                
+                // User is logged in and session is valid
+                document.getElementById('welcomeMessage').textContent = `Welcome, ${user.name}`;
+                document.getElementById('logoutBtn').style.display = 'inline-flex';
+                
+                // Update session info display
+                updateSessionInfo();
+                
+                return true;
+            }
+            
+            // User is not logged in or session expired, redirect to login page
+            window.location.href = 'login.html';
+            return false;
+        }
+
+        function updateSessionInfo() {
+            const sessionInfo = sessionManager.getSessionInfo();
+            const sessionInfoElement = document.getElementById('sessionInfo');
+            const sessionWarningElement = document.getElementById('sessionWarning');
+            
+            if (sessionInfoElement) {
+                const timeRemaining = sessionInfo.timeRemaining;
+                if (timeRemaining > 0) {
+                    sessionInfoElement.textContent = `Session expires in ${timeRemaining} hours`;
+                    sessionInfoElement.style.display = 'block';
+                } else {
+                    sessionInfoElement.style.display = 'none';
+                }
+            }
+            
+            if (sessionWarningElement) {
+                if (timeRemaining <= 1 && timeRemaining > 0) {
+                    sessionWarningElement.textContent = `Your session will expire in ${timeRemaining} hour(s). Click here to extend.`;
+                    sessionWarningElement.style.display = 'block';
+                } else {
+                    sessionWarningElement.style.display = 'none';
+                }
+            }
+        }
+
+        function logout() {
+            // Clear all session data using session manager
+            sessionManager.clearSession();
+            
+            // Redirect to login page
+            window.location.href = 'login.html';
+        }
+
+        // Check login status when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            if (checkLoginStatus()) {
+                renderEnrolledCourses();
+                renderRecommendedCourses();
+                updateDashboardStats();
+                
+                // Set up session monitoring
+                setupSessionMonitoring();
+            }
+        });
+
+        // Set up session monitoring and auto-extension
+        function setupSessionMonitoring() {
+            // Check session validity every 5 minutes
+            setInterval(() => {
+                if (!sessionManager.isSessionValid()) {
+                    alert('Your session has expired. Please log in again.');
+                    logout();
+                }
+            }, 5 * 60 * 1000); // 5 minutes
+
+            // Extend session on user activity
+            const activityEvents = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
+            let activityTimeout;
+
+            activityEvents.forEach(event => {
+                document.addEventListener(event, () => {
+                    clearTimeout(activityTimeout);
+                    activityTimeout = setTimeout(() => {
+                        extendSession();
+                    }, 30000); // Extend session after 30 seconds of activity
+                });
+            });
+
+            // Update session info display every minute
+            setInterval(() => {
+                updateSessionInfo();
+            }, 60 * 1000); // Check every minute
+        }
+    </script>
+</body>
+</html> 
